@@ -1,0 +1,41 @@
+{
+  "technova": {
+    "dau": 41,
+    "logins_per_month": 312,
+    "api_calls_per_month": 18400,
+    "avg_session_min": 14,
+    "seat_utilization_pct": 61,
+    "features_used": ["Analytics Dashboard", "API Integrations", "Team Reports", "Data Exports", "User Management"],
+    "features_unused": ["SSO Login", "Custom Alerts", "Webhook Triggers", "Audit Logs", "White-label Reports"],
+    "weekly_trend": [38, 40, 39, 42, 41, 43, 41],
+    "top_users": ["sarah.chen", "dev.lead", "ops.manager"],
+    "last_login": "2025-07-14",
+    "engagement_level": "Medium"
+  },
+  "greenleaf": {
+    "dau": 36,
+    "logins_per_month": 890,
+    "api_calls_per_month": 52000,
+    "avg_session_min": 22,
+    "seat_utilization_pct": 97,
+    "features_used": ["Analytics Dashboard", "API Integrations", "Team Reports", "Automated Scheduling", "Webhook Triggers", "Data Exports"],
+    "features_unused": ["White-label Reports", "Audit Logs"],
+    "weekly_trend": [30, 33, 35, 36, 36, 37, 36],
+    "top_users": ["raj.patel", "dispatch.lead", "ops.coord1", "ops.coord2"],
+    "last_login": "2025-07-14",
+    "engagement_level": "High"
+  },
+  "meridian": {
+    "dau": 3,
+    "logins_per_month": 28,
+    "api_calls_per_month": 140,
+    "avg_session_min": 4,
+    "seat_utilization_pct": 26,
+    "features_used": ["Basic Dashboard"],
+    "features_unused": ["Analytics Dashboard", "API Integrations", "Team Reports", "Custom Alerts", "Webhook Triggers", "Data Exports", "SSO Login", "Audit Logs", "White-label Reports", "Automated Scheduling"],
+    "weekly_trend": [4, 3, 4, 2, 3, 3, 3],
+    "top_users": ["lisa.monroe"],
+    "last_login": "2025-07-13",
+    "engagement_level": "Critical Low"
+  }
+}

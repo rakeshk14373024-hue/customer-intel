@@ -1,0 +1,104 @@
+{
+  "technova": [
+    {
+      "id": "TKT-1041",
+      "subject": "SSO login broken for all SAML users",
+      "priority": "critical",
+      "status": "open",
+      "created": "2025-07-10",
+      "updated": "2025-07-14",
+      "assignee": "Dev Team",
+      "sentiment": "Frustrated",
+      "summary": "All SAML-based SSO logins are failing since the last platform update. ~35 users are affected and cannot access the platform.",
+      "tags": ["SSO", "Authentication", "Bug"]
+    },
+    {
+      "id": "TKT-1038",
+      "subject": "API rate limits too low for batch processing",
+      "priority": "high",
+      "status": "in_progress",
+      "created": "2025-07-05",
+      "updated": "2025-07-12",
+      "assignee": "Backend Team",
+      "sentiment": "Concerned",
+      "summary": "Customer needs higher API rate limits to run nightly batch jobs. Current 1000 req/min is insufficient for their use case.",
+      "tags": ["API", "Rate Limit", "Integration"]
+    },
+    {
+      "id": "TKT-1022",
+      "subject": "Export to CSV not working on large datasets",
+      "priority": "medium",
+      "status": "resolved",
+      "created": "2025-06-20",
+      "updated": "2025-06-28",
+      "assignee": "Support",
+      "sentiment": "Neutral",
+      "summary": "CSV export timing out for datasets > 50k rows. Fixed by increasing timeout limit server-side.",
+      "tags": ["Export", "Bug", "Resolved"]
+    }
+  ],
+  "greenleaf": [
+    {
+      "id": "TKT-2015",
+      "subject": "How to set up automated report scheduling?",
+      "priority": "low",
+      "status": "resolved",
+      "created": "2025-07-01",
+      "updated": "2025-07-03",
+      "assignee": "Support",
+      "sentiment": "Positive",
+      "summary": "Customer asked about setting up weekly automated reports via email. Guided them through the scheduler feature.",
+      "tags": ["Reports", "How-To"]
+    },
+    {
+      "id": "TKT-2018",
+      "subject": "Need bulk user invite feature",
+      "priority": "medium",
+      "status": "open",
+      "created": "2025-07-08",
+      "updated": "2025-07-08",
+      "assignee": "Product",
+      "sentiment": "Positive",
+      "summary": "Raj mentions they are onboarding 20 new drivers and need a bulk invite or CSV upload feature for users.",
+      "tags": ["Feature Request", "Users", "Onboarding"]
+    }
+  ],
+  "meridian": [
+    {
+      "id": "TKT-3009",
+      "subject": "Cannot understand how to create custom dashboards",
+      "priority": "high",
+      "status": "open",
+      "created": "2025-07-02",
+      "updated": "2025-07-10",
+      "assignee": "Support",
+      "sentiment": "Frustrated",
+      "summary": "Dr. Monroe's team says the dashboard builder is too complex. They are not using core features because they can't figure out configuration.",
+      "tags": ["Usability", "Dashboard", "Training"]
+    },
+    {
+      "id": "TKT-3012",
+      "subject": "HIPAA compliance documentation request",
+      "priority": "critical",
+      "status": "in_progress",
+      "created": "2025-07-09",
+      "updated": "2025-07-13",
+      "assignee": "Legal/Compliance",
+      "sentiment": "Anxious",
+      "summary": "CMO needs updated BAA and HIPAA compliance docs for internal audit. Blocking platform expansion to 3 more departments.",
+      "tags": ["Compliance", "HIPAA", "Legal", "Blocker"]
+    },
+    {
+      "id": "TKT-3007",
+      "subject": "SSO setup help needed",
+      "priority": "medium",
+      "status": "resolved",
+      "created": "2025-06-15",
+      "updated": "2025-06-18",
+      "assignee": "Support",
+      "sentiment": "Neutral",
+      "summary": "Helped customer set up Okta SSO. Resolved after 2 sessions.",
+      "tags": ["SSO", "Onboarding"]
+    }
+  ]
+}

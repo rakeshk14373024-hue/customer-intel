@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ crm.company }} — CustomerIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f1f5f9;--header:#ffffff;--surface:#f8fafc;--card:#fff;--border:#e2e8f0;
+  --text:#1e293b;--muted:#64748b;--subtle:#94a3b8;
+  --critical:#ef4444;--high:#f97316;--medium:#eab308;--low:#22c55e;
+  --accent:#6366f1;--accent2:#8b5cf6;
+}
+body{font-family:'Inter',sans-serif;background:var(--surface);min-height:100vh;color:var(--text)}
+
+/* ─ HEADER ─ */
+.header{background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.header-left{display:flex;align-items:center;gap:16px}
+.back-btn{background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;padding:6px 13px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:0.8rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.back-btn:hover{color:#1e293b;background:#e2e8f0}
+.header-company{font-size:1rem;font-weight:700;color:#1e293b;letter-spacing:-.02em}
+.header-meta{font-size:0.72rem;color:#94a3b8}
+.urgency-badge{padding:4px 11px;border-radius:99px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.urgency-badge.critical{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.3)}
+.urgency-badge.high{background:rgba(249,115,22,.18);color:#fb923c;border:1px solid rgba(249,115,22,.3)}
+.urgency-badge.medium{background:rgba(234,179,8,.18);color:#fbbf24;border:1px solid rgba(234,179,8,.3)}
+.urgency-badge.low{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+
+/* ─ LAYOUT ─ */
+.page-body{display:grid;grid-template-columns:1fr 340px;gap:0;min-height:calc(100vh - 60px)}
+.main-col{padding:24px 24px 40px;overflow-y:auto}
+.side-col{background:var(--card);border-left:1px solid var(--border);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+
+/* ─ SECTION ─ */
+.section{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.section-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(248,250,252,.6)}
+.section-title{font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:7px}
+.section-body{padding:18px}
+
+/* ─ AI SUMMARY ─ */
+.ai-card{background:linear-gradient(135deg,#f0f4ff,#faf5ff);border:1px solid #ddd6fe;border-radius:12px;padding:18px;margin-bottom:18px;position:relative;overflow:hidden}
+.ai-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6366f1,#8b5cf6,#a78bfa)}
+.ai-label{font-size:0.75rem;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ai-text{font-size:0.9rem;line-height:1.65;color:#374151}
+
+/* ─ NBA ─ */
+.nba-banner{border-radius:12px;padding:16px 18px;margin-bottom:18px;position:relative;overflow:hidden}
+.nba-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.nba-banner.critical{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25)}
+.nba-banner.critical::before{background:var(--critical)}
+.nba-banner.high{background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.25)}
+.nba-banner.high::before{background:var(--high)}
+.nba-banner.info,.nba-banner.medium{background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.25)}
+.nba-banner.info::before,.nba-banner.medium::before{background:var(--accent)}
+.nba-banner.success,.nba-banner.low{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.25)}
+.nba-banner.success::before,.nba-banner.low::before{background:var(--low)}
+.nba-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.nba-title{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.nba-urgency{font-size:0.68rem;font-weight:700;padding:2px 9px;border-radius:99px}
+.nba-urgency.critical{background:rgba(239,68,68,.18);color:#dc2626}
+.nba-urgency.high{background:rgba(249,115,22,.18);color:#ea580c}
+.nba-urgency.info,.nba-urgency.medium{background:rgba(99,102,241,.18);color:#4338ca}
+.nba-urgency.success,.nba-urgency.low{background:rgba(34,197,94,.18);color:#16a34a}
+.nba-text{font-size:0.87rem;line-height:1.6;color:var(--text)}
+
+/* ─ RISKS/OPPS ─ */
+.ri-list{display:flex;flex-direction:column;gap:8px}
+.ri-item{padding:10px 14px;border-radius:8px;font-size:0.85rem;line-height:1.45;border-left:3px solid}
+.ri-item.risk{background:#fff5f5;border-color:var(--critical);color:#7f1d1d}
+.ri-item.opp{background:#f0fdf4;border-color:var(--low);color:#14532d}
+.ri-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+
+/* ─ SIGNALS ─ */
+.signals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.signal-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px;text-align:center}
+.signal-val{font-size:1.2rem;font-weight:700;color:var(--text);display:block}
+.signal-lbl{font-size:0.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin-top:3px;display:block}
+.signal-card.s-danger .signal-val{color:var(--critical)}
+.signal-card.s-warning .signal-val{color:var(--high)}
+.signal-card.s-success .signal-val{color:var(--low)}
+
+/* ─ ACTION BUTTONS ─ */
+.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px}
+.action-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:7px;transition:all .15s;position:relative;overflow:hidden}
+.action-btn:hover{background:#fff;border-color:#c7d2fe;box-shadow:0 2px 8px rgba(99,102,241,.1)}
+.action-btn:active{transform:scale(0.95)}
+.action-btn .btn-icon{font-size:1rem}
+.ripple{position:absolute;border-radius:50%;background:rgba(99,102,241,.25);transform:scale(0);animation:ripple-anim .5s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* ─ METRICS GRID ─ */
+.metrics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px}
+.metric-big{font-size:1.5rem;font-weight:700;color:var(--text);line-height:1}
+.metric-name{font-size:0.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin-top:4px}
+
+/* ─ FEATURES ─ */
+.feature-list{display:flex;flex-wrap:wrap;gap:6px}
+.feature-tag{padding:4px 10px;border-radius:99px;font-size:0.73rem;font-weight:500}
+.feature-tag.used{background:rgba(34,197,94,.12);color:#15803d;border:1px solid rgba(34,197,94,.25)}
+.feature-tag.unused{background:rgba(239,68,68,.08);color:#b91c1c;border:1px solid rgba(239,68,68,.2)}
+
+/* ─ TICKETS ─ */
+.ticket-list{display:flex;flex-direction:column;gap:10px}
+.ticket-card{padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ticket-subject{font-size:0.88rem;font-weight:600;color:var(--text)}
+.priority-badge{font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.priority-badge.critical{background:rgba(239,68,68,.15);color:#dc2626}
+.priority-badge.high{background:rgba(249,115,22,.15);color:#ea580c}
+.priority-badge.medium{background:rgba(234,179,8,.15);color:#d97706}
+.priority-badge.low{background:rgba(34,197,94,.15);color:#16a34a}
+.status-pill{font-size:0.65rem;font-weight:600;padding:2px 9px;border-radius:99px}
+.status-pill.open{background:rgba(239,68,68,.1);color:#dc2626}
+.status-pill.in_progress{background:rgba(249,115,22,.1);color:#ea580c}
+.status-pill.resolved{background:rgba(34,197,94,.1);color:#16a34a}
+.ticket-meta{font-size:0.75rem;color:var(--muted);margin-bottom:6px}
+.ticket-summary{font-size:0.82rem;color:#475569;line-height:1.5}
+.ticket-tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.tag{padding:2px 8px;background:#f1f5f9;color:#64748b;border-radius:99px;font-size:0.68rem;font-weight:500}
+
+/* ─ COMMS ─ */
+.comms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.comm-item{padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.comm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.comm-from{font-size:0.78rem;font-weight:600;color:var(--text)}
+.comm-date{font-size:0.72rem;color:var(--muted)}
+.comm-subject{font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.comm-body{font-size:0.8rem;color:#475569;line-height:1.5}
+.comm-type{font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:99px;text-transform:uppercase}
+.comm-type.email{background:rgba(99,102,241,.12);color:#4338ca}
+.comm-type.slack{background:rgba(139,92,246,.12);color:#7c3aed}
+.comm-type.internal{background:rgba(234,179,8,.12);color:#92400e}
+.sentiment-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.sentiment-dot.positive,.sentiment-dot.neutral-positive{background:#22c55e}
+.sentiment-dot.neutral{background:#94a3b8}
+.sentiment-dot.frustrated,.sentiment-dot.concerned,.sentiment-dot.anxious{background:#ef4444}
+
+/* ─ FOLLOW-UP TIMELINE ─ */
+.timeline{display:flex;flex-direction:column;gap:14px;position:relative}
+.timeline-item{display:grid;grid-template-columns:80px 1fr;gap:12px;position:relative}
+.timeline-date{font-size:0.72rem;color:var(--muted);padding-top:2px;text-align:right}
+.timeline-content{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 14px}
+.timeline-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.timeline-type{font-size:0.7rem;font-weight:700;padding:2px 9px;border-radius:99px}
+.ttype-call{background:rgba(99,102,241,.12);color:#4338ca}
+.ttype-email{background:rgba(34,197,94,.12);color:#15803d}
+.ttype-qbr{background:rgba(249,115,22,.12);color:#c2410c}
+.ttype-training{background:rgba(8,145,178,.12);color:#0e7490}
+.ttype-slack,.ttype-note{background:rgba(139,92,246,.12);color:#6d28d9}
+.timeline-owner{font-size:0.72rem;color:var(--muted)}
+.timeline-subject{font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.timeline-outcome{font-size:0.8rem;color:#475569;line-height:1.45;margin-bottom:6px}
+.timeline-next{font-size:0.77rem;color:#6366f1;font-weight:500}
+
+/* ─ LOG FORM ─ */
+.log-form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}
+.form-title{font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-group{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.form-group label{font-size:0.75rem;font-weight:600;color:var(--muted)}
+.form-group input,.form-group select,.form-group textarea{background:#f8fafc;border:1px solid var(--border);color:var(--text);padding:8px 11px;border-radius:7px;font-family:inherit;font-size:0.85rem;outline:none;transition:all .2s;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(99,102,241,.5);background:#fff;box-shadow:0 0 0 2px rgba(99,102,241,.1)}
+.form-group textarea{resize:vertical;min-height:70px}
+.submit-btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.85rem;font-weight:600;transition:all .2s;width:100%}
+.submit-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 12px rgba(99,102,241,.35)}
+.submit-btn:active{transform:scale(0.97)}
+
+/* ─ SIDEBAR WIDGETS ─ */
+.side-widget{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}
+.side-widget-title{font-size:0.73rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.crm-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:0.83rem}
+.crm-row:last-child{border:none}
+.crm-key{color:var(--muted);font-weight:500}
+.crm-val{font-weight:600;color:var(--text)}
+.health-big{font-size:2.5rem;font-weight:800;text-align:center;margin:8px 0 4px}
+.health-big.danger{color:var(--critical)} .health-big.warning{color:var(--high)} .health-big.good{color:var(--low)}
+.health-bar-full{height:8px;background:#f1f5f9;border-radius:99px;margin-bottom:6px}
+.health-fill-full{height:100%;border-radius:99px;transition:width .8s ease}
+.health-label{font-size:0.72rem;text-align:center;color:var(--muted)}
+
+/* ─ TOAST ─ */
+#toast-container{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:9999;max-width:340px}
+.toast{background:#1e293b;color:#f8fafc;padding:12px 16px;border-radius:10px;font-size:0.83rem;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slideIn .3s ease;display:flex;align-items:center;gap:8px;border-left:3px solid #6366f1}
+@keyframes slideIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeOut{to{opacity:0;transform:translateX(50px)}}
+
+@media(max-width:1024px){
+  .page-body{grid-template-columns:1fr}
+  .side-col{border-left:none;border-top:1px solid var(--border)}
+  .comms-grid{grid-template-columns:1fr}
+  .ri-two-col{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .action-grid{grid-template-columns:1fr}
+  .signals-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <a href="/" class="back-btn">← Back</a>
+    <div>
+      <div class="header-company">{{ crm.company }}</div>
+      <div class="header-meta">{{ crm.contact }} &middot; {{ crm.plan }} Plan &middot; {{ crm.industry }}</div>
+    </div>
+  </div>
+  <span class="urgency-badge {{ crm.urgency }}">
+    {% if crm.urgency == 'critical' %}🔴{% elif crm.urgency == 'high' %}🟠{% elif crm.urgency == 'medium' %}🟡{% else %}🟢{% endif %}
+    {{ crm.deal_stage }}
+  </span>
+</header>
+
+<div class="page-body">
+
+  <!-- ─ MAIN COLUMN ─ -->
+  <div class="main-col">
+
+    <!-- AI Summary -->
+    <div class="ai-card">
+      <div class="ai-label">✨ AI Executive Summary</div>
+      <p class="ai-text">{{ ai_summary }}</p>
+    </div>
+
+    <!-- Next Best Action -->
+    <div class="nba-banner {{ next_action.color }}">
+      <div class="nba-header">
+        <span class="nba-title">🎯 Next Best Action</span>
+        <span class="nba-urgency {{ next_action.color }}">{{ next_action.urgency }} Priority</span>
+      </div>
+      <p class="nba-text">{{ next_action.action }}</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-grid" id="action-grid">
+      <button class="action-btn" data-action="Schedule Call" id="btn-call">
+        <span class="btn-icon">📞</span>Schedule Call
+      </button>
+      <button class="action-btn" data-action="Send Email" id="btn-email">
+        <span class="btn-icon">✉️</span>Send Email
+      </button>
+      <button class="action-btn" data-action="Send Proposal" id="btn-proposal">
+        <span class="btn-icon">📄</span>Send Proposal
+      </button>
+      <button class="action-btn" data-action="Book Demo" id="btn-demo">
+        <span class="btn-icon">🖥️</span>Book Demo
+      </button>
+      <button class="action-btn" data-action="Offer Training" id="btn-training">
+        <span class="btn-icon">🎓</span>Offer Training
+      </button>
+      <button class="action-btn" data-action="Log Note" id="btn-note">
+        <span class="btn-icon">📝</span>Log Note
+      </button>
+    </div>
+
+    <!-- Key Business Signals -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">📡 Key Business Signals</span>
+      </div>
+      <div class="section-body">
+        <div class="signals-grid">
+          {% for sig in signals %}
+          <div class="signal-card s-{{ sig.status }}">
+            <span class="signal-val">{{ sig.value }}</span>
+            <span class="signal-lbl">{{ sig.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Risks and Opportunities -->
+    <div class="ri-two-col">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title" style="color:#dc2626">⚠️ Risks</span>
+        </div>
+        <div class="section-body">
+          <div class="ri-list">
+            {% for r in risks %}
+            <div class="ri-item risk">{{ r }}</div>
+            {% else %}
+            <div class="ri-item opp">No critical risks identified at this time.</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title" style="color:#16a34a">🚀 Opportunities</span>
+        </div>
+        <div class="section-body">
+          <div class="ri-list">
+            {% for o in opportunities %}
+            <div class="ri-item opp">{{ o }}</div>
+            {% else %}
+            <div class="ri-item risk">No clear opportunities identified yet.</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Tickets -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">🎫 Support Tickets</span>
+        <span style="font-size:0.8rem;color:var(--muted)">{{ support|length }} total</span>
+      </div>
+      <div class="section-body">
+        <div class="ticket-list">
+          {% for t in support %}
+          <div class="ticket-card">
+            <div class="ticket-head">
+              <span class="ticket-subject">{{ t.subject }}</span>
+              <div style="display:flex;gap:6px;align-items:center">
+                <span class="priority-badge {{ t.priority }}">{{ t.priority }}</span>
+                <span class="status-pill {{ t.status }}">{{ t.status | replace('_',' ') }}</span>
+              </div>
+            </div>
+            <div class="ticket-meta">{{ t.id }} &middot; Created {{ t.created }} &middot; Assignee: {{ t.assignee }} &middot; Sentiment: <span class="sentiment-dot {{ t.sentiment | lower }}"></span> {{ t.sentiment }}</div>
+            <div class="ticket-summary">{{ t.summary }}</div>
+            <div class="ticket-tags">
+              {% for tag in t.tags %}
+              <span class="tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Usage -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">📈 Product Usage</span>
+        <span class="feature-tag used" style="font-size:.7rem">{{ usage.engagement_level }}</span>
+      </div>
+      <div class="section-body">
+        <div class="metrics-grid" style="margin-bottom:16px">
+          <div class="metric-card">
+            <div class="metric-big">{{ usage.dau }}</div>
+            <div class="metric-name">Daily Active Users</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-big">{{ usage.logins_per_month }}</div>
+            <div class="metric-name">Logins / Month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-big">{{ "{:,}".format(usage.api_calls_per_month) }}</div>
+            <div class="metric-name">API Calls / Month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-big">{{ usage.avg_session_min }}m</div>
+            <div class="metric-name">Avg Session Time</div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">✅ Features Used</div>
+          <div class="feature-list">
+            {% for f in usage.features_used %}
+            <span class="feature-tag used">{{ f }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">❌ Features Unused</div>
+          <div class="feature-list">
+            {% for f in usage.features_unused %}
+            <span class="feature-tag unused">{{ f }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Communications -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">✉️ Email &amp; Slack Communications</span>
+      </div>
+      <div class="section-body">
+        <div class="comms-grid">
+          <div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">📧 Emails</div>
+            {% for em in comms.emails %}
+            <div class="comm-item" style="margin-bottom:10px">
+              <div class="comm-header">
+                <span class="comm-from">{{ em['from'].split('@')[0].replace('.',' ').title() }}</span>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <span class="sentiment-dot {{ em.sentiment }}"></span>
+                  <span class="comm-date">{{ em.date }}</span>
+                </div>
+              </div>
+              <div class="comm-subject">{{ em.subject }}</div>
+              <div class="comm-body">{{ em.body }}</div>
+              <span class="comm-type email" style="display:inline-block;margin-top:8px">Email</span>
+            </div>
+            {% endfor %}
+          </div>
+          <div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">💬 Slack</div>
+            {% for sl in comms.slack %}
+            <div class="comm-item" style="margin-bottom:10px">
+              <div class="comm-header">
+                <span class="comm-from">{{ sl.author }}</span>
+                <span class="comm-date">{{ sl.date }}</span>
+              </div>
+              <div style="font-size:0.73rem;color:var(--muted);margin-bottom:6px">{{ sl.channel }}</div>
+              <div class="comm-body">{{ sl.message }}</div>
+              <span class="comm-type {% if sl.type == 'internal' %}internal{% else %}slack{% endif %}" style="display:inline-block;margin-top:8px">
+                {% if sl.type == 'internal' %}Internal{% else %}Slack{% endif %}
+              </span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log Follow-up Form -->
+    <div class="log-form" id="log-form">
+      <div class="form-title">📋 Log New Follow-Up</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type</label>
+          <select id="fu-type">
+            <option>Call</option><option>Email</option><option>QBR</option>
+            <option>Training</option><option>Note</option><option>Slack</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Owner</label>
+          <input type="text" id="fu-owner" placeholder="Your name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject / Title</label>
+        <input type="text" id="fu-subject" placeholder="e.g. Renewal discussion call">
+      </div>
+      <div class="form-group">
+        <label>Outcome / Notes</label>
+        <textarea id="fu-outcome" placeholder="What happened? What was discussed?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Next Step</label>
+        <input type="text" id="fu-next" placeholder="e.g. Send proposal by Friday">
+      </div>
+      <button class="submit-btn" id="fu-submit">Save Follow-Up Entry</button>
+    </div>
+
+    <!-- Follow-up History -->
+    <div class="section" id="followup-section">
+      <div class="section-header">
+        <span class="section-title">📅 Follow-up History</span>
+        <span style="font-size:0.8rem;color:var(--muted)" id="fu-count">{{ followup|length }} entries</span>
+      </div>
+      <div class="section-body">
+        <div class="timeline" id="timeline">
+          {% for fu in followup %}
+          <div class="timeline-item">
+            <div class="timeline-date">{{ fu.date }}</div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <span class="timeline-type ttype-{{ fu.type | lower }}">{{ fu.type }}</span>
+                <span class="timeline-owner">{{ fu.owner }}</span>
+              </div>
+              <div class="timeline-subject">{{ fu.subject }}</div>
+              <div class="timeline-outcome">{{ fu.outcome }}</div>
+              <div class="timeline-next">→ {{ fu.next_step }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-col -->
+
+  <!-- ─ SIDEBAR ─ -->
+  <div class="side-col">
+
+    <!-- Health Score -->
+    <div class="side-widget">
+      <div class="side-widget-title">Health Score</div>
+      <div class="health-big {% if crm.health_score < 50 %}danger{% elif crm.health_score < 70 %}warning{% else %}good{% endif %}">{{ crm.health_score }}</div>
+      <div class="health-bar-full">
+        <div class="health-fill-full" style="width:{{ crm.health_score }}%;background:{% if crm.health_score < 50 %}var(--critical){% elif crm.health_score < 70 %}var(--high){% else %}var(--low){% endif %}"></div>
+      </div>
+      <div class="health-label">out of 100 &middot; {{ crm.deal_stage }}</div>
+    </div>
+
+    <!-- CRM Details -->
+    <div class="side-widget">
+      <div class="side-widget-title">CRM Details (Zoho)</div>
+      <div class="crm-row"><span class="crm-key">Contact</span><span class="crm-val">{{ crm.contact }}</span></div>
+      <div class="crm-row"><span class="crm-key">Title</span><span class="crm-val">{{ crm.title }}</span></div>
+      <div class="crm-row"><span class="crm-key">Email</span><span class="crm-val" style="font-size:0.78rem">{{ crm.email }}</span></div>
+      <div class="crm-row"><span class="crm-key">Plan</span><span class="crm-val">{{ crm.plan }}</span></div>
+      <div class="crm-row"><span class="crm-key">MRR</span><span class="crm-val">${{ "{:,}".format(crm.mrr) }}</span></div>
+      <div class="crm-row"><span class="crm-key">ARR</span><span class="crm-val">${{ "{:,}".format(crm.arr) }}</span></div>
+      <div class="crm-row"><span class="crm-key">Seats</span><span class="crm-val">{{ crm.seats_used }} / {{ crm.seats_total }}</span></div>
+      <div class="crm-row"><span class="crm-key">Renewal</span><span class="crm-val">{{ crm.contract_end }}</span></div>
+      <div class="crm-row"><span class="crm-key">Industry</span><span class="crm-val">{{ crm.industry }}</span></div>
+      <div class="crm-row"><span class="crm-key">Region</span><span class="crm-val">{{ crm.region }}</span></div>
+      <div class="crm-row"><span class="crm-key">AE</span><span class="crm-val">{{ crm.account_manager }}</span></div>
+      <div class="crm-row"><span class="crm-key">CSM</span><span class="crm-val">{{ crm.csm }}</span></div>
+    </div>
+
+    <!-- Usage Snapshot -->
+    <div class="side-widget">
+      <div class="side-widget-title">Usage Snapshot</div>
+      <div class="crm-row"><span class="crm-key">DAU</span><span class="crm-val">{{ usage.dau }}</span></div>
+      <div class="crm-row"><span class="crm-key">Logins/mo</span><span class="crm-val">{{ usage.logins_per_month }}</span></div>
+      <div class="crm-row"><span class="crm-key">API Calls/mo</span><span class="crm-val">{{ "{:,}".format(usage.api_calls_per_month) }}</span></div>
+      <div class="crm-row"><span class="crm-key">Avg Session</span><span class="crm-val">{{ usage.avg_session_min }} min</span></div>
+      <div class="crm-row"><span class="crm-key">Seat Util.</span><span class="crm-val">{{ usage.seat_utilization_pct }}%</span></div>
+      <div class="crm-row"><span class="crm-key">Last Login</span><span class="crm-val">{{ usage.last_login }}</span></div>
+      <div class="crm-row"><span class="crm-key">Engagement</span><span class="crm-val">{{ usage.engagement_level }}</span></div>
+    </div>
+
+    <!-- Notes -->
+    <div class="side-widget">
+      <div class="side-widget-title">Account Notes</div>
+      <p style="font-size:0.83rem;color:#475569;line-height:1.55">{{ crm.notes }}</p>
+    </div>
+
+  </div><!-- /side-col -->
+</div><!-- /page-body -->
+
+<div id="toast-container"></div>
+
+<script>
+const ACCOUNT_ID = "{{ account_id }}";
+
+// ─ Toast Notifications ─
+function showToast(msg, duration=3500) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = msg;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'fadeOut .3s ease forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+// ─ Ripple Effect ─
+function addRipple(btn, e) {
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const x = e.clientX - rect.left - size/2;
+  const y = e.clientY - rect.top - size/2;
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}
+
+// ─ Action Buttons ─
+document.querySelectorAll('.action-btn').forEach(btn => {
+  btn.addEventListener('click', async function(e) {
+    addRipple(this, e);
+    const action = this.dataset.action;
+    try {
+      const res = await fetch(`/api/account/${ACCOUNT_ID}/log-action`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({action, owner: 'Team Member'})
+      });
+      const data = await res.json();
+      showToast(`✅ <strong>${action}</strong> logged successfully!`);
+      if (data.entry) prependTimelineEntry(data.entry);
+    } catch(err) {
+      showToast(`⚠️ Could not save action. Please try again.`);
+    }
+  });
+});
+
+// ─ Log Follow-up Form ─
+document.getElementById('fu-submit').addEventListener('click', async function() {
+  const type = document.getElementById('fu-type').value;
+  const owner = document.getElementById('fu-owner').value.trim() || 'Team Member';
+  const subject = document.getElementById('fu-subject').value.trim();
+  const outcome = document.getElementById('fu-outcome').value.trim();
+  const next_step = document.getElementById('fu-next').value.trim();
+
+  if (!subject || !outcome) {
+    showToast('⚠️ Please fill in Subject and Outcome fields.');
+    return;
+  }
+
+  this.textContent = 'Saving...';
+  try {
+    const res = await fetch(`/api/account/${ACCOUNT_ID}/log-followup`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({type, owner, subject, outcome, next_step})
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('✅ Follow-up entry saved successfully!');
+      prependTimelineEntry(data.entry);
+      document.getElementById('fu-subject').value = '';
+      document.getElementById('fu-outcome').value = '';
+      document.getElementById('fu-next').value = '';
+    }
+  } catch(err) {
+    showToast('⚠️ Error saving entry.');
+  }
+  this.textContent = 'Save Follow-Up Entry';
+});
+
+// ─ Prepend to Timeline ─
+function prependTimelineEntry(entry) {
+  const timeline = document.getElementById('timeline');
+  const typeClass = 'ttype-' + (entry.type || 'note').toLowerCase();
+  const item = document.createElement('div');
+  item.className = 'timeline-item';
+  item.style.animation = 'slideIn .3s ease';
+  item.innerHTML = `
+    <div class="timeline-date">${entry.date}</div>
+    <div class="timeline-content">
+      <div class="timeline-head">
+        <span class="timeline-type ${typeClass}">${entry.type}</span>
+        <span class="timeline-owner">${entry.owner}</span>
+      </div>
+      <div class="timeline-subject">${entry.subject}</div>
+      <div class="timeline-outcome">${entry.outcome}</div>
+      <div class="timeline-next">→ ${entry.next_step}</div>
+    </div>
+  `;
+  timeline.insertBefore(item, timeline.firstChild);
+  const countEl = document.getElementById('fu-count');
+  if (countEl) {
+    const cur = parseInt(countEl.textContent) || 0;
+    countEl.textContent = (cur+1) + ' entries';
+  }
+}
+</script>
+</body>
+</html>

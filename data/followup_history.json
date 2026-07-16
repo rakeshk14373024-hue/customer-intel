@@ -1,0 +1,108 @@
+{
+  "technova": [
+    {
+      "id": "fu-tn-01",
+      "date": "2025-07-10",
+      "type": "Call",
+      "owner": "Alex Rivera",
+      "subject": "Renewal kick-off call",
+      "outcome": "Positive call. Sarah is interested in renewing but flagged SSO instability and API rate limits as blockers. She wants a dedicated SLA and SOC2 docs before signing.",
+      "next_step": "Send SOC2 Type II documentation. Escalate SSO bug to engineering. Schedule technical deep-dive.",
+      "urgency": "high"
+    },
+    {
+      "id": "fu-tn-02",
+      "date": "2025-06-25",
+      "type": "QBR",
+      "owner": "Nina Patel",
+      "subject": "Q2 Business Review",
+      "outcome": "Good engagement. Team is actively using analytics and reporting modules. Usage is up 22% QoQ. However, they noted slower support response times.",
+      "next_step": "Share product roadmap for Q3. Introduce dedicated support line option.",
+      "urgency": "medium"
+    },
+    {
+      "id": "fu-tn-03",
+      "date": "2025-06-10",
+      "type": "Email",
+      "owner": "Alex Rivera",
+      "subject": "Renewal reminder + upgrade options",
+      "outcome": "Sent renewal options with pricing for Enterprise+ tier. Sarah acknowledged but said they'd discuss internally.",
+      "next_step": "Follow up in 2 weeks. Prepare ROI report.",
+      "urgency": "medium"
+    }
+  ],
+  "greenleaf": [
+    {
+      "id": "fu-gr-action-4",
+      "date": "2026-07-16",
+      "type": "Call",
+      "owner": "Team Member",
+      "subject": "[Quick Action] Schedule Call",
+      "outcome": "Scheduled a call with the account team",
+      "next_step": "Confirm time slot with customer",
+      "urgency": "medium"
+    },
+    {
+      "id": "fu-gl-01",
+      "date": "2025-07-12",
+      "type": "Call",
+      "owner": "Priya Sharma",
+      "subject": "Upsell discovery call",
+      "outcome": "Raj confirmed they are hiring 25+ new dispatchers and will exceed seat limit in 2-3 weeks. Very open to Enterprise upgrade. Wants advanced reporting and dedicated API support.",
+      "next_step": "Send Enterprise pricing proposal by July 15. Include ROI analysis and feature comparison.",
+      "urgency": "medium"
+    },
+    {
+      "id": "fu-gl-02",
+      "date": "2025-06-30",
+      "type": "Email",
+      "owner": "Tom Reed",
+      "subject": "Q2 Usage Report sharing",
+      "outcome": "Sent usage report. Very positive response. Customer impressed by their own growth metrics.",
+      "next_step": "Leverage high engagement for upsell discussion.",
+      "urgency": "low"
+    },
+    {
+      "id": "fu-gl-03",
+      "date": "2025-06-15",
+      "type": "QBR",
+      "owner": "Priya Sharma",
+      "subject": "Mid-year business review",
+      "outcome": "Excellent review. NPS 9/10. Team is fully activated on Growth plan features. Strong advocacy potential.",
+      "next_step": "Nominate Raj as a case study candidate. Set up upsell call for Q3.",
+      "urgency": "low"
+    }
+  ],
+  "meridian": [
+    {
+      "id": "fu-mh-01",
+      "date": "2025-07-13",
+      "type": "Slack",
+      "owner": "Amy Lin",
+      "subject": "Internal escalation — churn risk",
+      "outcome": "Flagged account as critical. Escalated to AE, VP of CS, and Legal (for HIPAA docs). James to reach out same day.",
+      "next_step": "Emergency call with Dr. Monroe this week. Deliver compliance docs. Plan hands-on training for full team.",
+      "urgency": "critical"
+    },
+    {
+      "id": "fu-mh-02",
+      "date": "2025-06-20",
+      "type": "Training",
+      "owner": "James Okafor",
+      "subject": "Onboarding training session",
+      "outcome": "3 staff attended. Good questions asked, but team bandwidth is very limited. Only 3 of 12 seats are active post-training.",
+      "next_step": "Schedule a second training for the remaining 9 seat holders. Send async video walkthroughs.",
+      "urgency": "high"
+    },
+    {
+      "id": "fu-mh-03",
+      "date": "2025-06-05",
+      "type": "Call",
+      "owner": "James Okafor",
+      "subject": "Check-in call — 60 days post-signup",
+      "outcome": "Low engagement. Dr. Monroe was distracted and the call was cut short. Team has been busy with a system migration. Usage is minimal.",
+      "next_step": "Send usage guide + schedule focused onboarding. Flag to CSM.",
+      "urgency": "high"
+    }
+  ]
+}

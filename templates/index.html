@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CustomerIQ — Unified Customer Intelligence Platform</title>
+<meta name="description" content="AI-powered unified customer intelligence platform for Sales, CS, and Growth teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f1f5f9;--header:#ffffff;--card:#ffffff;--border:#e2e8f0;
+  --text:#1e293b;--muted:#64748b;--subtle:#94a3b8;
+  --critical:#ef4444;--high:#f97316;--medium:#eab308;--low:#22c55e;
+  --accent:#6366f1;--accent2:#8b5cf6;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;color:var(--text)}
+
+/* HEADER */
+.header{background:var(--header);border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:62px;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:20px;height:20px}
+.brand-name{font-size:1.08rem;font-weight:700;color:#1e293b;letter-spacing:-0.02em}
+.brand-sub{font-size:0.7rem;color:#94a3b8;display:block}
+.header-nav{display:flex;gap:2px}
+.nav-tab{background:transparent;border:none;color:#64748b;padding:7px 13px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:0.8rem;font-weight:500;transition:all .2s;white-space:nowrap}
+.nav-tab:hover{color:#1e293b;background:#f1f5f9}
+.nav-tab.active{color:#6366f1;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);font-weight:600}
+.tab-icon{margin-right:4px}
+
+/* MAIN */
+.main{padding:28px 32px;max-width:1280px;margin:0 auto}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.count-label{font-size:0.9rem;font-weight:600;color:#64748b;min-width:90px}
+.search-wrap{position:relative;flex:1;max-width:360px}
+.search-input{width:100%;background:#fff;border:1px solid #e2e8f0;color:#1e293b;padding:8px 12px 8px 36px;border-radius:8px;font-family:inherit;font-size:0.85rem;outline:none;transition:all .2s}
+.search-input::placeholder{color:#94a3b8}
+.search-input:focus{border-color:rgba(99,102,241,.5);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.5}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{background:#fff;border:1px solid #e2e8f0;color:#64748b;padding:6px 14px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:0.8rem;font-weight:500;display:flex;align-items:center;gap:5px;transition:all .15s}
+.filter-btn:hover{color:#1e293b;background:#f8fafc;border-color:#cbd5e1}
+.filter-btn.active{background:#6366f1;color:#fff;border-color:#6366f1;font-weight:600}
+.filter-btn:active{transform:scale(0.94)}
+.dot{width:7px;height:7px;border-radius:50%}
+.dot.critical{background:var(--critical)} .dot.high{background:var(--high)}
+.dot.medium{background:var(--medium)} .dot.low{background:var(--low)}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+
+/* CUSTOMER CARD */
+.customer-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none;display:block;border-left:4px solid transparent}
+.customer-card:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.22)}
+.customer-card.urgency-critical{border-left-color:var(--critical)}
+.customer-card.urgency-high{border-left-color:var(--high)}
+.customer-card.urgency-medium{border-left-color:var(--medium)}
+.customer-card.urgency-low{border-left-color:var(--low)}
+
+.card-body{padding:18px 18px 16px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.card-company{font-size:1rem;font-weight:700;color:var(--text)}
+.card-status{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.card-status.renewal{color:#d97706} .card-status.upsell{color:#059669}
+.card-status.at-risk,.card-status.critical{color:#dc2626} .card-status.healthy{color:#16a34a}
+.card-meta{font-size:0.75rem;color:var(--muted);margin-bottom:16px}
+
+.card-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.metric{display:flex;flex-direction:column;gap:1px}
+.metric-val{font-size:1.1rem;font-weight:700;color:var(--text);line-height:1.1}
+.metric-lbl{font-size:0.58rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+
+.health-bar{height:4px;background:#f1f5f9;border-radius:99px;margin-bottom:12px;overflow:hidden}
+.health-fill{height:100%;border-radius:99px;transition:width .8s ease}
+.fill-critical{background:var(--critical)} .fill-high{background:var(--high)}
+.fill-medium{background:var(--medium)} .fill-low{background:var(--low)}
+
+.card-footer{display:flex;gap:10px;font-size:0.72rem;color:var(--muted);flex-wrap:wrap}
+.footer-stat{display:flex;align-items:center;gap:3px}
+
+/* EMPTY STATE */
+.empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:#475569}
+.empty-state h3{font-size:1.1rem;margin-bottom:8px;color:#64748b}
+
+/* TOAST */
+#toast-container{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:9999}
+.toast{background:#1e293b;color:#f8fafc;padding:12px 18px;border-radius:10px;font-size:0.85rem;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slideIn .3s ease;border-left:3px solid var(--accent)}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+@media(max-width:768px){
+  .header{padding:0 16px;flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:8px}
+  .header-nav{flex-wrap:wrap;gap:3px}
+  .main{padding:16px}
+  .toolbar{flex-direction:column;align-items:flex-start}
+  .search-wrap{max-width:100%;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="8" r="4" fill="white"/>
+        <path d="M4 20c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <span class="brand-name">CustomerIQ</span>
+      <span class="brand-sub">Unified Customer Intelligence Platform</span>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <button class="nav-tab active"><span class="tab-icon">📊</span>CRM (Zoho)</button>
+    <button class="nav-tab"><span class="tab-icon">🎫</span>Support Tickets</button>
+    <button class="nav-tab"><span class="tab-icon">✉️</span>Email &amp; Slack</button>
+    <button class="nav-tab"><span class="tab-icon">📅</span>Follow-up History</button>
+    <button class="nav-tab"><span class="tab-icon">📈</span>Product Usage</button>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="toolbar">
+    <span class="count-label" id="count-label">{{ accounts|length }} Accounts</span>
+    <div class="search-wrap">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M16.5 16.5L21 21" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="Search company or contact...">
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="critical"><span class="dot critical"></span>Critical</button>
+      <button class="filter-btn" data-filter="high"><span class="dot high"></span>High</button>
+      <button class="filter-btn" data-filter="medium"><span class="dot medium"></span>Medium</button>
+      <button class="filter-btn" data-filter="low"><span class="dot low"></span>Low</button>
+    </div>
+  </div>
+
+  <div class="cards-grid" id="cards-grid">
+    {% for acc in accounts %}
+    <a href="/account/{{ acc.id }}" class="customer-card urgency-{{ acc.urgency }}" 
+       data-urgency="{{ acc.urgency }}"
+       data-company="{{ acc.company | lower }}"
+       data-contact="{{ acc.contact | lower }}">
+      <div class="card-body">
+        <div class="card-head">
+          <span class="card-company">{{ acc.company }}</span>
+          <span class="card-status {{ acc.deal_stage | lower | replace(' ', '-') }}">{{ acc.deal_stage }}</span>
+        </div>
+        <div class="card-meta">{{ acc.contact }} &middot; {{ acc.plan }} Plan &middot; {{ acc.industry }} &middot; Renews {{ acc.contract_end }}</div>
+        <div class="card-metrics">
+          <div class="metric">
+            <span class="metric-val">${{ "{:,}".format(acc.mrr) }}</span>
+            <span class="metric-lbl">MRR</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">{{ acc.health_score }}</span>
+            <span class="metric-lbl">Health</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">{{ acc.seat_pct }}%</span>
+            <span class="metric-lbl">Seat Use</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">{{ acc.dau }}</span>
+            <span class="metric-lbl">DAU</span>
+          </div>
+        </div>
+        <div class="health-bar">
+          <div class="health-fill fill-{{ acc.urgency }}" style="width:{{ acc.health_score }}%"></div>
+        </div>
+        <div class="card-footer">
+          <span class="footer-stat">{{ acc.logins }}&nbsp;logins/mo</span>
+          <span>&middot;</span>
+          <span class="footer-stat">{{ "{:,}".format(acc.api_calls) }}&nbsp;API calls</span>
+          <span>&middot;</span>
+          <span class="footer-stat">{{ acc.avg_session }}min avg session</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+
+<div id="toast-container"></div>
+
+<script>
+const cards = document.querySelectorAll('.customer-card');
+const searchInput = document.getElementById('search-input');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const countLabel = document.getElementById('count-label');
+let activeFilter = 'all';
+
+function filterCards() {
+  const q = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+  cards.forEach(card => {
+    const company = card.dataset.company || '';
+    const contact = card.dataset.contact || '';
+    const urgency = card.dataset.urgency || '';
+    const matchSearch = !q || company.includes(q) || contact.includes(q);
+    const matchFilter = activeFilter === 'all' || urgency === activeFilter;
+    const show = matchSearch && matchFilter;
+    card.style.display = show ? 'block' : 'none';
+    if (show) visible++;
+  });
+  countLabel.textContent = visible + ' Account' + (visible !== 1 ? 's' : '');
+}
+
+searchInput.addEventListener('input', filterCards);
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    filterCards();
+  });
+});
+
+// Nav tab click (cosmetic)
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

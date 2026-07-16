@@ -1,0 +1,147 @@
+{
+  "technova": {
+    "emails": [
+      {
+        "id": "em-tn-01",
+        "date": "2025-07-13",
+        "from": "sarah.chen@technova.io",
+        "to": "alex.rivera@ourcompany.com",
+        "subject": "SSO issue is becoming a blocker",
+        "body": "Hi Alex, I wanted to flag that the SSO login issue is now affecting our entire engineering team (~35 people). We cannot afford to have this unresolved going into next week. If this isn't fixed by Friday, we will need to seriously reconsider our options at renewal time. Please escalate this immediately.",
+        "sentiment": "frustrated"
+      },
+      {
+        "id": "em-tn-02",
+        "date": "2025-07-05",
+        "from": "alex.rivera@ourcompany.com",
+        "to": "sarah.chen@technova.io",
+        "subject": "RE: Renewal discussion",
+        "body": "Hi Sarah, thanks for taking the time to chat last week. I've shared your API rate limit concerns with our backend team and they are looking into a custom quota increase for your account. I'll follow up by end of week.",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "em-tn-03",
+        "date": "2025-06-28",
+        "from": "sarah.chen@technova.io",
+        "to": "alex.rivera@ourcompany.com",
+        "subject": "Renewal discussion & wishlist",
+        "body": "Alex - ahead of our renewal in September, I wanted to share a few things that would make the decision easier: 1) Higher API limits for batch jobs 2) SOC2 Type II cert (our security team is asking) 3) Dedicated SLA with 2hr response times. Happy to set up a call to discuss.",
+        "sentiment": "neutral"
+      }
+    ],
+    "slack": [
+      {
+        "id": "sl-tn-01",
+        "date": "2025-07-14",
+        "channel": "#account-technova",
+        "author": "Nina Patel (CSM)",
+        "message": "⚠️ URGENT: Sarah just pinged me on email. The SSO bug has been open for 4 days and their whole engineering team is locked out. This is a renewal risk. @Alex Rivera we need engineering on a call TODAY.",
+        "type": "internal"
+      },
+      {
+        "id": "sl-tn-02",
+        "date": "2025-07-10",
+        "channel": "#account-technova",
+        "author": "Alex Rivera (AE)",
+        "message": "Had a good call with Sarah last Tuesday. They love the analytics module. Main concerns heading into renewal: SSO stability, API rate limits, and they want a dedicated CSM. Health score has dropped to 62. We need to move fast.",
+        "type": "internal"
+      },
+      {
+        "id": "sl-tn-03",
+        "date": "2025-07-08",
+        "channel": "#cs-team",
+        "author": "Nina Patel (CSM)",
+        "message": "TechNova sentiment is declining. They had 3 support tickets open last month, two are still unresolved. If the SSO issue isn't resolved in the next week, I'd classify this account as critical churn risk.",
+        "type": "internal"
+      }
+    ]
+  },
+  "greenleaf": {
+    "emails": [
+      {
+        "id": "em-gl-01",
+        "date": "2025-07-11",
+        "from": "raj.patel@greenleaf.com",
+        "to": "priya.sharma@ourcompany.com",
+        "subject": "We're growing! Need more seats",
+        "body": "Hi Priya! Exciting news — we just signed a contract with FedEx as a partner and will need to onboard at least 25 new dispatchers over the next 2 months. We're already at 36 of 37 seats. Can we discuss options for upgrading? Also, would love the advanced reporting features we don't currently have.",
+        "sentiment": "positive"
+      },
+      {
+        "id": "em-gl-02",
+        "date": "2025-06-30",
+        "from": "priya.sharma@ourcompany.com",
+        "to": "raj.patel@greenleaf.com",
+        "subject": "Your Q2 usage report",
+        "body": "Hi Raj, great news — your team is rocking it! 97% seat utilization and 52K API calls last month, one of the highest on our Growth plan. I'd love to set up 15 mins to show you some features in our Enterprise tier you might really benefit from.",
+        "sentiment": "positive"
+      }
+    ],
+    "slack": [
+      {
+        "id": "sl-gl-01",
+        "date": "2025-07-12",
+        "channel": "#account-greenleaf",
+        "author": "Priya Sharma (AE)",
+        "message": "🚀 Big opportunity here. Raj just told me they're growing fast and will exceed their seat limit within weeks. This is a perfect moment for an Enterprise upgrade pitch. I'm setting up a call next Monday. @Tom Reed can you prep the pricing deck?",
+        "type": "internal"
+      },
+      {
+        "id": "sl-gl-02",
+        "date": "2025-07-09",
+        "channel": "#account-greenleaf",
+        "author": "Tom Reed (CSM)",
+        "message": "GreenLeaf is one of our healthiest accounts right now. NPS score from last survey was 9/10. They're using reports, API integrations, and team dashboards daily. If we can get them to enterprise and add the analytics suite, that's 3x MRR.",
+        "type": "internal"
+      }
+    ]
+  },
+  "meridian": {
+    "emails": [
+      {
+        "id": "em-mh-01",
+        "date": "2025-07-10",
+        "from": "lisa.monroe@meridianhealth.org",
+        "to": "james.okafor@ourcompany.com",
+        "subject": "Concerned about renewal decision",
+        "body": "James, I want to be transparent with you. Our team has struggled to adopt the platform. Out of 12 seats, only 3 staff members are actively using it. The dashboard is confusing and we had a compliance document request pending for over 2 weeks. We are meeting next month to decide on renewals and I cannot justify the cost without seeing clear value. Can we set up a call this week?",
+        "sentiment": "concerned"
+      },
+      {
+        "id": "em-mh-02",
+        "date": "2025-06-20",
+        "from": "james.okafor@ourcompany.com",
+        "to": "lisa.monroe@meridianhealth.org",
+        "subject": "Training session follow-up",
+        "body": "Dr. Monroe, thank you for joining the onboarding session last week. I've attached a guide for your team. I noticed seat usage is still low — would it help to schedule a hands-on training for your full team? We want to make sure you get maximum value.",
+        "sentiment": "neutral"
+      }
+    ],
+    "slack": [
+      {
+        "id": "sl-mh-01",
+        "date": "2025-07-13",
+        "channel": "#account-meridian",
+        "author": "Amy Lin (CSM)",
+        "message": "🚨 RED ALERT: Meridian Health is at serious churn risk. Renewal is Aug 1 — that's 18 days away. Health score is 38. They have 3 of 12 seats active. Lisa sent a very concerning email today. @James Okafor we need an intervention call ASAP and a custom training + value demo ready.",
+        "type": "internal"
+      },
+      {
+        "id": "sl-mh-02",
+        "date": "2025-07-07",
+        "channel": "#account-meridian",
+        "author": "James Okafor (AE)",
+        "message": "Checked in with Lisa's assistant — they've been overwhelmed with a system migration internally. The low usage is partly due to their own bandwidth, not product issues. However, the compliance doc issue is a real blocker. Legal needs to prioritize this.",
+        "type": "internal"
+      },
+      {
+        "id": "sl-mh-03",
+        "date": "2025-06-25",
+        "channel": "#cs-team",
+        "author": "Amy Lin (CSM)",
+        "message": "Meridian is showing all the signs of a churning account: low engagement, support tickets about basics (dashboard config), compliance blockers, and no exec champion. We should triage this account now.",
+        "type": "internal"
+      }
+    ]
+  }
+}
